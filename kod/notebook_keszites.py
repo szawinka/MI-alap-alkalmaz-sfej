@@ -18,17 +18,19 @@ def build() -> Path:
 
 Az oktatói `CovidVisualization.ipynb` feladatváz saját, végigfuttatható megoldása. Helyi Jupyterben és Google Colabban is használható. Az első futás a feladatban megadott nyilvános URL-ekről tölti le a forrásadatokat.
 
-Colabban válaszd a **Futtatás → Összes futtatása** menüpontot. A szükséges csomagokat az első kódcella telepíti, más fájlt nem kell feltölteni.
+Colabban válaszd a **Futtatás → Összes futtatása** menüpontot, majd görgess a notebook végére: ott jelenik meg a szűrhető webalkalmazás. A szükséges csomagokat az első kódcella telepíti, más fájlt nem kell feltölteni.
 
 Források: [magyar COVID-tábla](https://docs.google.com/spreadsheets/d/1e4VEZL1xvsALoOIq9V2SQuICeQrT5MtWfBm32ad7i8Q/edit), [PanSim ZIP](https://users.itk.ppke.hu/~regiszo/covid_data.zip), [PanSim mezők](https://github.com/khbence/pansim/blob/main/matlab/Readme/Compute_beta.txt)."""),
         code("""from pathlib import Path
-import importlib.util, subprocess, sys
-required = ['pandas', 'openpyxl', 'numpy', 'matplotlib', 'nbformat']
+import importlib.util, os, subprocess, sys
+required = ['pandas', 'openpyxl', 'numpy', 'matplotlib', 'plotly', 'dash']
 missing = [name for name in required if importlib.util.find_spec(name) is None]
 if missing:
     subprocess.check_call([sys.executable, '-m', 'pip', 'install', *missing])
 project = Path.cwd().parent if Path.cwd().name == 'notebookok' else Path.cwd()
+os.chdir(project)
 (project / 'kod').mkdir(parents=True, exist_ok=True)
+(project / 'webalkalmazas/assets').mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(project / 'kod'))
 print('Projekt:', project)"""),
         md("""## 1. Az adatforrások elérése
@@ -91,6 +93,22 @@ display(errors.round({'mae':1, 'rmse':1, 'bias':1}))"""),
 ### MI-használat
 
 Az MI segített a Python-kód, az ábrák és a webalkalmazás elkészítésében. Az eredményt a tényleges oszlopnevekkel, a 10–10 modellfutás meglétével, a kumulatív adatok monotonitásával, az eredeti és becsült napok megkülönböztetésével, a népességi skálázással és az azonos dátumokon számított hibával ellenőriztük. A forrásadatok eltéréseit és a tesztpozitivitási anomáliát megőriztük."""),
+    ])
+    cells.extend([
+        md("""## 7. Interaktív webalkalmazás
+
+Az alábbi cellák a szűrhető Dash-felületet is létrehozzák. Az utolsó cella után a webalkalmazás közvetlenül a notebookban jelenik meg: itt választható mutató és időszak, illetve összevethető a két modellsorozat. A felület addig érhető el, amíg a Colab futtatókörnyezete él."""),
+        code("%%writefile webalkalmazas/app.py\n" + (PROJECT_ROOT / "webalkalmazas/app.py").read_text(encoding="utf-8")),
+        code("%%writefile webalkalmazas/assets/style.css\n" + (PROJECT_ROOT / "webalkalmazas/assets/style.css").read_text(encoding="utf-8")),
+        code("""try:
+    import google.colab
+except ImportError:
+    pass
+else:
+    from dash import jupyter_dash
+    jupyter_dash.infer_jupyter_proxy_config()
+from webalkalmazas.app import app
+app.run(jupyter_mode='inline', jupyter_height=900, port=8051, debug=False)"""),
     ])
     notebook = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}})
     DESTINATION.parent.mkdir(parents=True, exist_ok=True)

@@ -1,4 +1,4 @@
-"""Helyben futó interaktív COVID-adatmegjelenítő."""
+"""Interaktív COVID-adatmegjelenítő."""
 
 from __future__ import annotations
 
@@ -194,7 +194,7 @@ app.layout = html.Div([
             ]),
         ]),
     ], className="main"),
-    html.Footer("PPKE · Koronavírus adatok és modell · helyben futó bemutató")
+    html.Footer("PPKE · Koronavírus adatok és modell · interaktív bemutató")
 ])
 
 
