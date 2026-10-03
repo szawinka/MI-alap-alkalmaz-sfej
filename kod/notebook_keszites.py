@@ -18,6 +18,8 @@ def build() -> Path:
 
 Az oktatói `CovidVisualization.ipynb` feladatváz saját, végigfuttatható megoldása. Helyi Jupyterben és Google Colabban is használható. Az első futás a feladatban megadott nyilvános URL-ekről tölti le a forrásadatokat.
 
+Colabban válaszd a **Futtatás → Összes futtatása** menüpontot. A szükséges csomagokat az első kódcella telepíti, más fájlt nem kell feltölteni.
+
 Források: [magyar COVID-tábla](https://docs.google.com/spreadsheets/d/1e4VEZL1xvsALoOIq9V2SQuICeQrT5MtWfBm32ad7i8Q/edit), [PanSim ZIP](https://users.itk.ppke.hu/~regiszo/covid_data.zip), [PanSim mezők](https://github.com/khbence/pansim/blob/main/matlab/Readme/Compute_beta.txt)."""),
         code("""from pathlib import Path
 import importlib.util, subprocess, sys

@@ -1,5 +1,13 @@
 # Koronavírus adatok és PanSim-modell
 
+## Futtatás online Google Colabban
+
+[![Megnyitás Colabban](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/szawinka/MI-alap-alkalmaz-sfej/blob/main/notebookok/COVID_teljes_megoldas.ipynb)
+
+A GitHubra feltöltött projektből nyisd meg a fenti hivatkozást, majd a Colabban válaszd a **Futtatás → Összes futtatása** menüpontot. A [`COVID_teljes_megoldas.ipynb`](notebookok/COVID_teljes_megoldas.ipynb) önálló notebook: telepíti a hiányzó Python-csomagokat, a feladat nyilvános URL-jeiről letölti az adatokat, és elkészíti az elemzéseket, ábrákat. Nem szükséges a projektet a saját gépen telepíteni, a README parancsait végrehajtani vagy adatfájlokat feltölteni. Az első futtatás internetkapcsolatot és néhány percet igényel.
+
+A [`COVID_teljes_megoldas_futtatva.ipynb`](notebookok/COVID_teljes_megoldas_futtatva.ipynb) az előre elmentett eredmények megtekintésére szolgál. Az újrafuttatáshoz a fenti, `COVID_teljes_megoldas.ipynb` fájlt használd. Mivel a GitHub-tároló privát, az oktatónak GitHub-hozzáférést kell adni hozzá; a Colab szükség esetén GitHub-engedélyezést is kérhet. Nyilvános tárolónál a hivatkozás bejelentkezés nélkül megnyitható.
+
 A PPKE „MI alapú alkalmazásfejlesztés” konzultációs diasorának COVID-feladatára készült, helyben futtatható Python-projekt. Az oktatói `CovidVisualization.ipynb` feladatváz a `forras-notebook/` mappában található; a saját megoldás a `kod/`, `notebookok/` és `webalkalmazas/` mappákban van.
 
 Az alkalmazás az első indításkor maga tölti le a nyilvános adatokat. **Nem kell hozzá külön XLSX- vagy CSV-fájlokat másolni.** A magyar adatokhoz először a [Google Sheets-tábla](https://docs.google.com/spreadsheets/d/1e4VEZL1xvsALoOIq9V2SQuICeQrT5MtWfBm32ad7i8Q/edit) XLSX-exportját használja, szükség esetén az oktatói notebook [közvetlen Excel-linkjét](https://users.itk.ppke.hu/~regiszo/korona_hun.xlsx). A [PanSim ZIP](https://users.itk.ppke.hu/~regiszo/covid_data.zip) szintén automatikusan töltődik le. A letöltés helyi gyorsítótárba kerül; a forrás URL-je, időpontja és SHA-256 lenyomata metaadatfájlban szerepel. Az első indításhoz internetkapcsolat szükséges.
