@@ -97,18 +97,36 @@ Az MI segített a Python-kód, az ábrák és a webalkalmazás elkészítésébe
     cells.extend([
         md("""## 7. Interaktív webalkalmazás
 
-Az alábbi cellák a szűrhető Dash-felületet is létrehozzák. Az utolsó cella után a webalkalmazás közvetlenül a notebookban jelenik meg: itt választható mutató és időszak, illetve összevethető a két modellsorozat. A felület addig érhető el, amíg a Colab futtatókörnyezete él."""),
+Az alábbi cellák a szűrhető Dash-felületet is létrehozzák. Az utolsó cella után megjelenik egy **„Interaktív oldal megnyitása új böngészőfülön”** hivatkozás, valamint a beágyazott oldal. Itt választható mutató és időszak, illetve összevethető a két modellsorozat. A felület addig érhető el, amíg a Colab futtatókörnyezete él."""),
         code("%%writefile webalkalmazas/app.py\n" + (PROJECT_ROOT / "webalkalmazas/app.py").read_text(encoding="utf-8")),
         code("%%writefile webalkalmazas/assets/style.css\n" + (PROJECT_ROOT / "webalkalmazas/assets/style.css").read_text(encoding="utf-8")),
         code("""try:
-    import google.colab
+    from google.colab import output as colab_output
 except ImportError:
-    pass
+    colab_output = None
+
+from webalkalmazas.app import app, server
+
+if colab_output is not None:
+    from threading import Thread
+    from urllib.request import urlopen
+    from werkzeug.serving import make_server
+
+    http_server = make_server('0.0.0.0', 0, server, threaded=True)
+    port = http_server.server_port
+    Thread(target=http_server.serve_forever, daemon=True).start()
+    with urlopen(f'http://127.0.0.1:{port}/', timeout=30) as response:
+        print('Interaktív oldal elindult:', response.status)
+    try:
+        from html import escape
+        from IPython.display import HTML, display
+        page_url = colab_output.eval_js(f'google.colab.kernel.proxyPort({port})')
+        display(HTML(f'<p><a href="{escape(page_url, quote=True)}" target="_blank" rel="noopener noreferrer">Interaktív oldal megnyitása új böngészőfülön ↗</a></p>'))
+    except Exception as error:
+        print('Az új fül hivatkozása nem kérhető le:', error)
+    colab_output.serve_kernel_port_as_iframe(port, height='900')
 else:
-    from dash import jupyter_dash
-    jupyter_dash.infer_jupyter_proxy_config()
-from webalkalmazas.app import app
-app.run(jupyter_mode='inline', jupyter_height=900, port=8051, debug=False)"""),
+    app.run(jupyter_mode='inline', jupyter_height=900, port=8051, debug=False)"""),
     ])
     notebook = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}})
     DESTINATION.parent.mkdir(parents=True, exist_ok=True)

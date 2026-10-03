@@ -11,6 +11,9 @@ def package_files() -> list[Path]:
     files = [
         PROJECT_ROOT / "README.md",
         PROJECT_ROOT / "requirements.txt",
+        PROJECT_ROOT / "requirements-web.txt",
+        PROJECT_ROOT / ".python-version",
+        PROJECT_ROOT / "render.yaml",
         PROJECT_ROOT / ".gitignore",
         PROJECT_ROOT / "dokumentacio/adatleltar.md",
         PROJECT_ROOT / "eredmenyek/jelentes.md",

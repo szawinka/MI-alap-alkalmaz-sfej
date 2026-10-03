@@ -4,7 +4,7 @@
 
 [![Megnyitás Colabban](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/szawinka/MI-alap-alkalmaz-sfej/blob/main/notebookok/COVID_teljes_megoldas.ipynb)
 
-A GitHubra feltöltött projektből nyisd meg a fenti hivatkozást, majd a Colabban válaszd a **Futtatás → Összes futtatása** menüpontot. A [`COVID_teljes_megoldas.ipynb`](notebookok/COVID_teljes_megoldas.ipynb) önálló notebook: telepíti a hiányzó Python-csomagokat, a feladat nyilvános URL-jeiről letölti az adatokat, elkészíti az elemzéseket és ábrákat, végül a notebook alján megjeleníti a **szűrhető, interaktív webalkalmazást**. Görgess a notebook végére a felülethez. Nem szükséges a projektet a saját gépen telepíteni, a README parancsait végrehajtani vagy adatfájlokat feltölteni. Az első futtatás internetkapcsolatot és néhány percet igényel. A Colabban megjelenő webalkalmazás csak addig él, amíg a notebook futtatókörnyezete aktív.
+A GitHubra feltöltött projektből nyisd meg a fenti hivatkozást, majd a Colabban válaszd a **Futtatás → Összes futtatása** menüpontot. A [`COVID_teljes_megoldas.ipynb`](notebookok/COVID_teljes_megoldas.ipynb) önálló notebook: telepíti a hiányzó Python-csomagokat, a feladat nyilvános URL-jeiről letölti az adatokat, elkészíti az elemzéseket és ábrákat. Az utolsó cella megpróbálja a szűrhető webalkalmazást beágyazva és ideiglenes, új fülön nyitható linken is megjeleníteni. A Colab böngészőproxyja egyes böngészőkben üres oldalt adhat; az önálló online weboldalhoz az alábbi Render-telepítés szolgál. Az első futtatás internetkapcsolatot és néhány percet igényel. A Colab-felület és a hozzá tartozó ideiglenes link csak addig él, amíg a notebook futtatókörnyezete aktív.
 
 A [`COVID_teljes_megoldas_futtatva.ipynb`](notebookok/COVID_teljes_megoldas_futtatva.ipynb) az előre elmentett eredmények megtekintésére szolgál. Az újrafuttatáshoz a fenti, `COVID_teljes_megoldas.ipynb` fájlt használd. Mivel a GitHub-tároló privát, az oktatónak GitHub-hozzáférést kell adni hozzá; a Colab szükség esetén GitHub-engedélyezést is kérhet. Nyilvános tárolónál a hivatkozás bejelentkezés nélkül megnyitható.
 
@@ -32,6 +32,10 @@ python -m jupyter lab
 ```
 
 A Jupyterben nyisd meg a `notebookok/COVID_teljes_megoldas.ipynb` fájlt, és futtasd a cellákat sorban. A notebook önálló: a saját Python-modulok kódját is tartalmazza, és az adatokat URL-ről tölti le. Colabban ugyanígy feltölthető vagy GitHubról megnyitható. A különálló, korábban elkészült 01-es és 02-es notebook is elérhető.
+
+## Önálló online weboldal
+
+A `render.yaml`, `.python-version` és `requirements-web.txt` fájlok előkészítik a Dash-alkalmazást egy Render webszolgáltatásként. A Render-fiókban a GitHub-tárolót egy **New → Blueprint** lépéssel lehet összekapcsolni; a tároló privát volta miatt hozzáférést kell adni a Render GitHub-alkalmazásnak. A telepítés után a Render külön `onrender.com` címet ad, amelyen a szűrhető oldal közvetlenül megnyitható, Colab nélkül. A szolgáltatás indításkor maga tölti le a nyilvános adatokat. Az ingyenes szolgáltatás inaktivitás után alvó állapotba kerülhet, ezért az első megnyitás lassabb lehet.
 
 ## Eredmények és felépítés
 
